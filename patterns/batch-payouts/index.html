@@ -95,7 +95,7 @@
 
       <ol>
         <li>The app reads the list of rows.</li>
-        <li>The app checks each row. A malformed row stops the whole batch.</li>
+        <li>The app checks each row. The app stops the whole batch at a malformed row.</li>
         <li>The app writes one ZIP 321 URI with one payment for each row.</li>
         <li>The app shows the URI as text and as a QR code.</li>
         <li>The sender opens the URI in a shielded wallet.</li>
@@ -106,21 +106,25 @@
 
       <h3 id="indexed-parameters">Indexed parameters</h3>
       <p>
-        ZIP 321 uses indexed parameter names for many payments. The first payment can use no index. Each later payment
+        ZIP 321 has indexed parameter names for many payments. The first payment can have no index. Each later payment
         has an index after its parameter name.
       </p>
       <pre><code>zcash:?address=&lt;addr1&gt;&amp;amount=&lt;amt1&gt;&amp;memo=&lt;memo1&gt;
       &amp;address.2=&lt;addr2&gt;&amp;amount.2=&lt;amt2&gt;&amp;memo.2=&lt;memo2&gt;
       &amp;address.3=&lt;addr3&gt;&amp;amount.3=&lt;amt3&gt;&amp;memo.3=&lt;memo3&gt;</code></pre>
       <p>
-        The index is in the range 1 to 9999. One payment can have no index. Each parameter of a payment uses the same
-        index. The order of the parameters in the URI does not change the result.
+        The index is in the range 1 to 9999. One payment can have no index. The same index applies to each parameter of
+        a payment. The result is the same for each order of the parameters in the URI.
       </p>
 
       <h3 id="partial-payment">Partial payment</h3>
       <p>
         Some wallets parse the first payment only. The wallet shows a send screen with one recipient. The sender does
         not see the other payments. Thus, the sender signs a partial payment. The wallet shows no error.
+      </p>
+      <p>
+        ZIP 321 requires each conformant parser to read the address, amount, label, memo and message of each payment.
+        Thus, a wallet that keeps payment 1 only is not conformant.
       </p>
       <p>
         An app cannot know the wallet of the sender from the URI. As a check, the app shows the number of payments and
